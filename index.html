@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVA Operating Calendar · 2027</title>
+<style>
+  :root{
+    --paper:#EFE8DC;
+    --card:#FAF6EF;
+    --line:#DCD2C2;
+    --line-2:#C9BCA8;
+    --ink:#33302B;
+    --ink-2:#5B554C;
+    --muted:#776E62;
+    --off:#7A7060;
+    --navy:#2F4A63;
+    --navy-l:#6E8EA9;
+    --brown:#7A5B3E;
+    --brown-l:#A07E56;
+    --reset-line:#B49770;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    letter-spacing:.004em;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 64px}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    background:linear-gradient(160deg,#35526D 0%,#2C4459 100%);
+    color:#F3EDE2;
+    padding:44px 24px 38px;
+    margin-bottom:34px;
+    border-bottom:5px solid var(--brown-l);
+  }
+  .masthead .inner{max-width:1180px;margin:0 auto}
+  .eyebrow{
+    font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;
+    color:#C9B79B;margin:0 0 10px;font-weight:600;
+  }
+  .masthead h1{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:clamp(1.7rem,4.2vw,2.6rem);
+    font-weight:600;margin:0 0 8px;letter-spacing:.01em;line-height:1.2;
+  }
+  .masthead p{margin:0;color:#D9CFC0;font-size:.98rem;max-width:60ch}
+  .masthead .who{
+    margin-top:20px;padding-top:16px;border-top:1px solid rgba(243,237,226,.22);
+    font-size:.85rem;color:#C9B79B;letter-spacing:.04em;
+  }
+
+  /* ---------- quarter tape ---------- */
+  .tape{display:flex;gap:8px;margin:0 0 14px}
+  .seg{
+    background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:12px 8px;text-align:center;min-width:0;overflow:hidden;
+  }
+  .seg b{display:block;font-size:.9rem;letter-spacing:.07em;color:var(--navy)}
+  .seg span{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.05em;white-space:nowrap}
+  .seg.q1{border-top:4px solid var(--navy-l)}
+  .seg.q2{border-top:4px solid var(--brown-l)}
+  .seg.q3{border-top:4px solid #3E6280}
+  .seg.q4{border-top:4px solid var(--brown)}
+  .seg.yr{border-top:4px dashed var(--reset-line)}
+  .seg.yr b{color:var(--brown)}
+  .f12{flex:12 1 0}
+  .f10{flex:10 1 0}
+  .f6{flex:6 1 0}
+
+  /* ---------- legend ---------- */
+  .legend{
+    display:flex;flex-wrap:wrap;gap:10px 22px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;margin:0 0 30px;font-size:.83rem;color:var(--ink-2);
+  }
+  .legend .k{display:flex;align-items:center;gap:8px}
+  .sw{width:16px;height:16px;border-radius:5px;flex:none}
+  .sw.q1{background:#EAF0F5;border:1px solid #C4D4E1}
+  .sw.q2{background:#F2EADE;border:1px solid #DCCDB6}
+  .sw.q3{background:#DFE7EE;border:1px solid #B6C7D6}
+  .sw.q4{background:#E8DBC8;border:1px solid #CDB99C}
+  .sw.rst{background:#F6EFE2;border:1.5px dashed var(--reset-line)}
+  .sw.yer{background:#EAE0CE;border:1px solid #CDB99C}
+  .sw.dot{background:var(--card);border:1px solid var(--line);position:relative}
+  .sw.dot::after{content:"";position:absolute;inset:0;margin:auto;width:5px;height:5px;border-radius:50%;background:var(--navy)}
+  .sw.ring{background:var(--card);border:1px solid var(--line);position:relative}
+  .sw.ring::after{content:"";position:absolute;inset:0;margin:auto;width:5px;height:5px;border-radius:50%;border:1px solid var(--ink-2)}
+
+  /* ---------- months ---------- */
+  .months{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:22px;margin:0 0 40px;
+  }
+  .month{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:15px 14px 13px;
+  }
+  .month h3{
+    margin:0 0 9px;font-family:Georgia,"Iowan Old Style",serif;
+    font-size:1.02rem;font-weight:600;color:var(--navy);letter-spacing:.03em;
+  }
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .dow span{
+    text-align:center;font-size:.68rem;font-weight:700;color:var(--muted);
+    letter-spacing:.05em;padding-bottom:5px;
+  }
+  .days span{
+    aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+    font-size:.8rem;border-radius:7px;position:relative;color:var(--ink-2);
+  }
+  .days .pad{background:none}
+  .days .off{background:transparent;color:var(--off)}
+  .days .q1{background:#EAF0F5;color:#2F4C66}
+  .days .q2{background:#F2EADE;color:#6A4E31}
+  .days .q3{background:#DFE7EE;color:#2A4760}
+  .days .q4{background:#E8DBC8;color:#543D26}
+  .days .rst{
+    background:#F6EFE2;border:1.5px dashed var(--reset-line);
+    color:#6B5334;font-weight:600;
+  }
+  .days .yer{background:#EAE0CE;color:#6B5334}
+
+  .days .chk::after{
+    content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);
+    width:5px;height:5px;border-radius:50%;border:1px solid currentColor;opacity:.55;
+  }
+  .days .key{font-weight:700}
+  .days .key::after{
+    content:"";position:absolute;bottom:2.5px;left:50%;transform:translateX(-50%);
+    width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.8;
+  }
+
+  /* ---------- callout ---------- */
+  .callout{
+    background:#F4EBDC;border:1px solid #DCCDB6;border-left:5px solid var(--brown-l);
+    border-radius:14px;padding:24px 26px;margin:0 0 24px;
+  }
+  .callout h2{
+    font-family:Georgia,"Iowan Old Style",serif;font-size:1.18rem;font-weight:600;
+    color:var(--brown);margin:0 0 14px;letter-spacing:.01em;
+  }
+  .callout p{margin:0 0 12px;max-width:78ch}
+  .callout p:last-child{margin-bottom:0}
+  .callout .faint{color:var(--muted);font-style:italic;font-size:.94rem}
+
+  /* ---------- reference cards ---------- */
+  .refs{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:22px;margin:0 0 24px;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;
+  }
+  .card.blue{border-left:4px solid var(--navy-l)}
+  .card.brown{border-left:4px solid var(--brown-l)}
+  .card h2{
+    font-family:Georgia,"Iowan Old Style",serif;font-size:1.1rem;font-weight:600;
+    color:var(--navy);margin:0 0 3px;letter-spacing:.01em;
+  }
+  .card.brown h2{color:var(--brown)}
+  .card .sub{
+    font-size:.71rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 16px;font-weight:600;
+  }
+  .card p{margin:0 0 12px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0;padding-left:20px}
+  .card li{margin-bottom:8px}
+  .card li:last-child{margin-bottom:0}
+
+  /* quarterly structure */
+  .qrow{
+    display:grid;grid-template-columns:88px 1fr;gap:14px;
+    padding:14px 0;border-top:1px solid var(--line);
+  }
+  .qrow:first-of-type{border-top:none;padding-top:0}
+  .qrow .qlab{
+    font-family:Georgia,serif;font-weight:600;font-size:.98rem;color:var(--navy);
+    line-height:1.35;
+  }
+  .qrow .qlab em{
+    display:block;font-style:normal;font-size:.72rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);font-family:inherit;font-weight:600;
+  }
+  .qrow .qbody{font-size:.95rem;color:var(--ink-2)}
+  .qrow .qbody strong{color:var(--ink)}
+  .out{
+    display:inline-block;margin-top:6px;font-size:.82rem;color:var(--brown);
+    background:#F2EADE;border-radius:6px;padding:2px 9px;
+  }
+
+  /* weekly rhythm table */
+  .rhythm{width:100%;border-collapse:collapse;font-size:.93rem}
+  .rhythm th{
+    text-align:left;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;padding:0 10px 8px 0;border-bottom:1px solid var(--line);
+  }
+  .rhythm td{padding:9px 10px 9px 0;border-bottom:1px solid #EDE5D8;vertical-align:top}
+  .rhythm tr:last-child td{border-bottom:none}
+  .rhythm td:first-child{font-weight:700;color:var(--navy);white-space:nowrap;width:56px}
+  .rhythm td:nth-child(2){white-space:nowrap;color:var(--muted);width:118px;font-variant-numeric:tabular-nums}
+  .slot{font-size:.75rem;color:var(--brown);letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+
+  ol.steps{margin:12px 0 0;padding-left:22px;font-size:.93rem;color:var(--ink-2)}
+  ol.steps li{margin-bottom:7px}
+  ol.steps li:last-child{margin-bottom:0}
+
+  .qlist{list-style:none;padding:0;margin:0;counter-reset:q}
+  .qlist li{
+    counter-increment:q;position:relative;padding-left:34px;margin-bottom:12px;
+    font-size:.95rem;color:var(--ink-2);
+  }
+  .qlist li::before{
+    content:counter(q);position:absolute;left:0;top:1px;
+    width:23px;height:23px;border-radius:50%;background:#E7EDF3;color:var(--navy);
+    font-size:.76rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .qlist li:last-child{margin-bottom:0}
+
+  .fin{
+    margin-top:16px;padding:12px 16px;border-radius:9px;
+    background:#F2EADE;border:1px dashed var(--reset-line);
+    font-size:.92rem;color:#5E4630;
+  }
+
+  .tier{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #EDE5D8;font-size:.94rem}
+  .tier:last-of-type{border-bottom:none}
+  .tier .badge{
+    flex:none;width:58px;font-weight:700;color:var(--navy);font-size:.86rem;
+    letter-spacing:.04em;
+  }
+  .tier .when{color:var(--ink-2)}
+
+  .stage{
+    display:grid;grid-template-columns:auto 1fr;gap:10px 14px;
+    font-size:.93rem;align-items:baseline;
+  }
+  .stage dt{font-weight:700;color:var(--navy);white-space:nowrap}
+  .stage dd{margin:0;color:var(--ink-2)}
+
+  .yerlist{list-style:none;padding:0;margin:0}
+  .yerlist li{
+    display:grid;grid-template-columns:150px 1fr;gap:14px;
+    padding:10px 0;border-bottom:1px solid #EDE5D8;font-size:.93rem;
+  }
+  .yerlist li:last-child{border-bottom:none}
+  .yerlist .wk{color:var(--brown);font-weight:700;font-size:.86rem}
+
+  .onepage{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:14px;margin-top:4px;
+  }
+  .onepage div{
+    background:#F4EDE2;border:1px solid #E3D8C6;border-radius:10px;padding:12px 14px;
+  }
+  .onepage dt{
+    font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;margin-bottom:5px;
+  }
+  .onepage dd{margin:0;font-size:.9rem;color:var(--ink-2);line-height:1.5}
+
+  /* ---------- footer ---------- */
+  .foot{
+    margin-top:34px;padding-top:22px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
+    font-size:.86rem;color:var(--muted);
+  }
+  .foot strong{color:var(--brown);display:block;font-size:.98rem;letter-spacing:.02em}
+
+  @media (max-width:700px){
+    .tape .seg{flex:1 1 46%}
+    .qrow{grid-template-columns:1fr;gap:6px}
+    .yerlist li{grid-template-columns:1fr;gap:2px}
+    .refs{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="inner">
+    <p class="eyebrow">SVA Operating Calendar</p>
+    <h1>2027 — The Rhythm of the Year</h1>
+    <p>46 productive weeks + 6 reset weeks. Four quarters, twelve cohorts, two tracks running in parallel. ~920–960 prospects across the year.</p>
+    <div class="who">Version 1.2 · Ian Odero · Strategic Value Consultant</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= ANNUAL TAPE ================= -->
+  <div class="tape">
+    <div class="seg q1 f12"><b>Q1</b><span>Audition</span></div>
+    <div class="seg q2 f12"><b>Q2</b><span>Call-back</span></div>
+    <div class="seg q3 f12"><b>Q3</b><span>Compound</span></div>
+    <div class="seg q4 f10"><b>Q4</b><span>Close</span></div>
+    <div class="seg yr f6"><b>Reset</b><span>Year-end</span></div>
+  </div>
+
+  <div class="legend">
+    <div class="k"><span class="sw q1"></span> Q1 productive week</div>
+    <div class="k"><span class="sw q2"></span> Q2 productive week</div>
+    <div class="k"><span class="sw q3"></span> Q3 productive week</div>
+    <div class="k"><span class="sw q4"></span> Q4 productive week</div>
+    <div class="k"><span class="sw rst"></span> Quarterly reset week</div>
+    <div class="k"><span class="sw yer"></span> Year-end reset</div>
+    <div class="k"><span class="sw dot"></span> Key milestone</div>
+    <div class="k"><span class="sw ring"></span> Monthly check-in (last Friday)</div>
+  </div>
+
+  <!-- ================= MONTHS ================= -->
+  <div class="months">
+
+    <!-- JANUARY -->
+    <article class="month">
+      <h3>January</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span>
+        <span class="yer">1</span><span class="yer">2</span><span class="yer">3</span>
+        <span class="yer">4</span><span class="yer">5</span><span class="yer">6</span><span class="yer">7</span><span class="yer">8</span><span class="off">9</span><span class="off">10</span>
+        <span class="off">11</span><span class="q1 key" title="Q1 opens — Cohort A, Email 1">12</span><span class="q1">13</span><span class="q1">14</span><span class="q1">15</span><span class="off">16</span><span class="off">17</span>
+        <span class="q1">18</span><span class="q1">19</span><span class="q1">20</span><span class="q1">21</span><span class="q1">22</span><span class="off">23</span><span class="off">24</span>
+        <span class="q1">25</span><span class="q1">26</span><span class="q1">27</span><span class="q1">28</span><span class="q1 chk" title="Monthly check-in">29</span><span class="off">30</span><span class="off">31</span>
+      </div>
+    </article>
+
+    <!-- FEBRUARY -->
+    <article class="month">
+      <h3>February</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="q1">1</span><span class="q1">2</span><span class="q1">3</span><span class="q1">4</span><span class="q1">5</span><span class="off">6</span><span class="off">7</span>
+        <span class="q1">8</span><span class="q1">9</span><span class="q1">10</span><span class="q1">11</span><span class="q1">12</span><span class="off">13</span><span class="off">14</span>
+        <span class="q1">15</span><span class="q1">16</span><span class="q1">17</span><span class="q1">18</span><span class="q1">19</span><span class="off">20</span><span class="off">21</span>
+        <span class="q1">22</span><span class="q1">23</span><span class="q1">24</span><span class="q1">25</span><span class="q1 chk" title="Monthly check-in">26</span><span class="off">27</span><span class="off">28</span>
+      </div>
+    </article>
+
+    <!-- MARCH -->
+    <article class="month">
+      <h3>March</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="q1">1</span><span class="q1">2</span><span class="q1">3</span><span class="q1">4</span><span class="q1">5</span><span class="off">6</span><span class="off">7</span>
+        <span class="q1">8</span><span class="q1">9</span><span class="q1">10</span><span class="q1">11</span><span class="q1">12</span><span class="off">13</span><span class="off">14</span>
+        <span class="q1">15</span><span class="q1">16</span><span class="q1">17</span><span class="q1">18</span><span class="q1">19</span><span class="off">20</span><span class="off">21</span>
+        <span class="q1">22</span><span class="q1">23</span><span class="q1">24</span><span class="q1">25</span><span class="q1 chk" title="Monthly check-in">26</span><span class="off">27</span><span class="off">28</span>
+        <span class="rst key" title="Q1 Reset — Week 12: full re-tier of all 240 accounts">29</span><span class="rst">30</span><span class="rst">31</span>
+        <span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span>
+      </div>
+    </article>
+
+    <!-- APRIL -->
+    <article class="month">
+      <h3>April</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="pad"></span><span class="pad"></span><span class="pad"></span>
+        <span class="rst">1</span><span class="rst">2</span><span class="off">3</span><span class="off">4</span>
+        <span class="q2">5</span><span class="q2 key" title="Q2 opens — the call-back. Re-engage all Q1 Tier 1">6</span><span class="q2">7</span><span class="q2">8</span><span class="q2">9</span><span class="off">10</span><span class="off">11</span>
+        <span class="q2">12</span><span class="q2">13</span><span class="q2">14</span><span class="q2">15</span><span class="q2">16</span><span class="off">17</span><span class="off">18</span>
+        <span class="q2">19</span><span class="q2">20</span><span class="q2">21</span><span class="q2">22</span><span class="q2">23</span><span class="off">24</span><span class="off">25</span>
+        <span class="q2">26</span><span class="q2">27</span><span class="q2">28</span><span class="q2">29</span><span class="q2 chk" title="Monthly check-in">30</span>
+        <span class="pad"></span><span class="pad"></span>
+      </div>
+    </article>
+
+    <!-- MAY -->
+    <article class="month">
+      <h3>May</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span>
+        <span class="off">1</span><span class="off">2</span>
+        <span class="q2">3</span><span class="q2">4</span><span class="q2">5</span><span class="q2">6</span><span class="q2">7</span><span class="off">8</span><span class="off">9</span>
+        <span class="q2">10</span><span class="q2">11</span><span class="q2">12</span><span class="q2">13</span><span class="q2">14</span><span class="off">15</span><span class="off">16</span>
+        <span class="q2">17</span><span class="q2">18</span><span class="q2">19</span><span class="q2">20</span><span class="q2">21</span><span class="off">22</span><span class="off">23</span>
+        <span class="q2">24</span><span class="q2">25</span><span class="q2">26</span><span class="q2">27</span><span class="q2 chk" title="Monthly check-in">28</span><span class="off">29</span><span class="off">30</span>
+        <span class="q2">31</span><span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span>
+      </div>
+    </article>
+
+    <!-- JUNE -->
+    <article class="month">
+      <h3>June</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="pad"></span>
+        <span class="q2">1</span><span class="q2">2</span><span class="q2">3</span><span class="q2">4</span><span class="off">5</span><span class="off">6</span>
+        <span class="q2">7</span><span class="q2">8</span><span class="q2">9</span><span class="q2">10</span><span class="q2">11</span><span class="off">12</span><span class="off">13</span>
+        <span class="q2">14</span><span class="q2">15</span><span class="q2">16</span><span class="q2">17</span><span class="q2">18</span><span class="off">19</span><span class="off">20</span>
+        <span class="rst key" title="Half-year full reset — Week 24: re-tier all 480 accounts">21</span><span class="rst">22</span><span class="rst">23</span><span class="rst">24</span><span class="rst chk" title="Reset week + monthly check-in">25</span><span class="off">26</span><span class="off">27</span>
+        <span class="off">28</span><span class="q3 key" title="Q3 opens — Cohort Y. The compound">29</span><span class="q3">30</span>
+        <span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span>
+      </div>
+    </article>
+
+    <!-- JULY -->
+    <article class="month">
+      <h3>July</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="pad"></span><span class="pad"></span><span class="pad"></span>
+        <span class="q3">1</span><span class="q3">2</span><span class="off">3</span><span class="off">4</span>
+        <span class="q3">5</span><span class="q3">6</span><span class="q3">7</span><span class="q3">8</span><span class="q3">9</span><span class="off">10</span><span class="off">11</span>
+        <span class="q3">12</span><span class="q3">13</span><span class="q3">14</span><span class="q3">15</span><span class="q3">16</span><span class="off">17</span><span class="off">18</span>
+        <span class="q3">19</span><span class="q3">20</span><span class="q3">21</span><span class="q3">22</span><span class="q3">23</span><span class="off">24</span><span class="off">25</span>
+        <span class="q3">26</span><span class="q3">27</span><span class="q3">28</span><span class="q3">29</span><span class="q3 chk" title="Monthly check-in">30</span><span class="off">31</span>
+      </div>
+    </article>
+
+    <!-- AUGUST -->
+    <article class="month">
+      <h3>August</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span>
+        <span class="off">1</span>
+        <span class="q3">2</span><span class="q3">3</span><span class="q3">4</span><span class="q3">5</span><span class="q3">6</span><span class="off">7</span><span class="off">8</span>
+        <span class="q3">9</span><span class="q3">10</span><span class="q3">11</span><span class="q3">12</span><span class="q3">13</span><span class="off">14</span><span class="off">15</span>
+        <span class="q3">16</span><span class="q3">17</span><span class="q3">18</span><span class="q3">19</span><span class="q3">20</span><span class="off">21</span><span class="off">22</span>
+        <span class="q3">23</span><span class="q3">24</span><span class="q3">25</span><span class="q3">26</span><span class="q3 chk" title="Monthly check-in">27</span><span class="off">28</span><span class="off">29</span>
+        <span class="q3">30</span><span class="q3">31</span><span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span>
+      </div>
+    </article>
+
+    <!-- SEPTEMBER -->
+    <article class="month">
+      <h3>September</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="pad"></span><span class="pad"></span>
+        <span class="q3">1</span><span class="q3">2</span><span class="q3">3</span><span class="off">4</span><span class="off">5</span>
+        <span class="q3">6</span><span class="q3">7</span><span class="q3">8</span><span class="q3">9</span><span class="q3">10</span><span class="off">11</span><span class="off">12</span>
+        <span class="rst key" title="Q3 Reset — Week 36: re-tier all 720 accounts">13</span><span class="rst">14</span><span class="rst">15</span><span class="rst">16</span><span class="rst">17</span><span class="off">18</span><span class="off">19</span>
+        <span class="off">20</span><span class="q4 key" title="Q4 opens — Cohort KK. The close">21</span><span class="q4">22</span><span class="q4">23</span><span class="q4 chk" title="Monthly check-in">24</span><span class="off">25</span><span class="off">26</span>
+        <span class="q4">27</span><span class="q4">28</span><span class="q4">29</span><span class="q4">30</span>
+        <span class="pad"></span><span class="pad"></span><span class="pad"></span>
+      </div>
+    </article>
+
+    <!-- OCTOBER -->
+    <article class="month">
+      <h3>October</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span>
+        <span class="q4">1</span><span class="off">2</span><span class="off">3</span>
+        <span class="q4">4</span><span class="q4">5</span><span class="q4">6</span><span class="q4">7</span><span class="q4">8</span><span class="off">9</span><span class="off">10</span>
+        <span class="q4">11</span><span class="q4">12</span><span class="q4">13</span><span class="q4">14</span><span class="q4">15</span><span class="off">16</span><span class="off">17</span>
+        <span class="q4">18</span><span class="q4">19</span><span class="q4">20</span><span class="q4">21</span><span class="q4">22</span><span class="off">23</span><span class="off">24</span>
+        <span class="q4">25</span><span class="q4">26</span><span class="q4">27</span><span class="q4">28</span><span class="q4 chk" title="Monthly check-in">29</span><span class="off">30</span><span class="off">31</span>
+      </div>
+    </article>
+
+    <!-- NOVEMBER -->
+    <article class="month">
+      <h3>November</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="q4">1</span><span class="q4">2</span><span class="q4">3</span><span class="q4">4</span><span class="q4">5</span><span class="off">6</span><span class="off">7</span>
+        <span class="q4">8</span><span class="q4">9</span><span class="q4">10</span><span class="q4">11</span><span class="q4">12</span><span class="off">13</span><span class="off">14</span>
+        <span class="q4">15</span><span class="q4">16</span><span class="q4">17</span><span class="q4">18</span><span class="q4">19</span><span class="off">20</span><span class="off">21</span>
+        <span class="rst key" title="Q4 Reset — Week 46: re-tier all 920+ accounts. Annual review">22</span><span class="rst">23</span><span class="rst">24</span><span class="rst">25</span><span class="rst chk" title="Reset week + monthly check-in">26</span><span class="off key" title="Last outreach day of the year">27</span><span class="off">28</span>
+        <span class="off">29</span><span class="yer key" title="Year-End Reset begins — 6 weeks, no outreach">30</span>
+        <span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span><span class="pad"></span>
+      </div>
+    </article>
+
+    <!-- DECEMBER -->
+    <article class="month">
+      <h3>December</h3>
+      <div class="grid dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="grid days">
+        <span class="pad"></span><span class="pad"></span>
+        <span class="yer">1</span><span class="yer">2</span><span class="yer">3</span><span class="yer">4</span><span class="yer">5</span>
+        <span class="yer">6</span><span class="yer">7</span><span class="yer">8</span><span class="yer">9</span><span class="yer">10</span><span class="yer">11</span><span class="yer">12</span>
+        <span class="yer">13</span><span class="yer">14</span><span class="yer">15</span><span class="yer">16</span><span class="yer">17</span><span class="yer">18</span><span class="yer">19</span>
+        <span class="yer">20</span><span class="yer">21</span><span class="yer">22</span><span class="yer">23</span><span class="yer">24</span><span class="yer">25</span><span class="yer">26</span>
+        <span class="yer">27</span><span class="yer">28</span><span class="yer">29</span><span class="yer">30</span><span class="yer chk" title="Monthly check-in — year-end review">31</span>
+        <span class="pad"></span><span class="pad"></span>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ================= CALL OUT ================= -->
+  <section class="callout">
+    <h2>The Q1 / Q2 distinction — critical, read first</h2>
+    <p><strong>Q1 is the audition, not the conversion.</strong> The 4-email sequence and the follow-ups in Q1 are part of the proof. The Q1 output is Tier 1 and Tier 2 lists, not diagnostic bookings.</p>
+    <p><strong>Q2 is the call-back.</strong> The re-engagement of Tier 1 and Tier 2 is where conversion happens. The diagnostic is booked in Q2, not Q1.</p>
+    <p class="faint">If a Q1 prospect converts, it is a gift, not the expectation.</p>
+  </section>
+
+  <!-- ================= QUARTERLY STRUCTURE ================= -->
+  <section class="card blue" style="margin-bottom:24px">
+    <h2>The quarterly structure</h2>
+    <p class="sub">Four quarters · four resets</p>
+
+    <div class="qrow">
+      <div class="qlab">Q1<em>The Audition</em></div>
+      <div class="qbody">
+        Jan 12 – Apr 2 · 12 weeks · Cohorts A–L · 240 prospects.<br>
+        The first quarter is not for conversion. It is for proof. The 4-email sequence goes out. The follow-ups go out. The goal is Tier 1 and Tier 2 accounts — not diagnostic bookings.
+        <br><span class="out">20–30 Tier 1 · 40–60 Tier 2 · 30–50 briefing visits</span>
+      </div>
+    </div>
+
+    <div class="qrow">
+      <div class="qlab">Q1 Reset<em>Week 12</em></div>
+      <div class="qbody">
+        Full re-tiering of all 240 accounts. Tier 1: opened, clicked, showed signal → re-engage next quarter (all). Tier 2: good fit, no signal → re-engage half next half-year. Tier 3: no signal, poor fit → drop after 7 touches / 6 months. Set Q2 strategy. Prepare Q2 cohort list.
+      </div>
+    </div>
+
+    <div class="qrow">
+      <div class="qlab">Q2<em>The Call-back</em></div>
+      <div class="qbody">
+        Apr 6 – Jun 25 · 12 weeks · Cohorts M–X · 240 prospects.<br>
+        Conversion expectations begin here. The Q1 Tier 1 list is the pipeline. Re-engage all Q1 Tier 1 in Week 13. Half of Q1 Tier 2 in Week 16. Second re-engagement for non-responders in Weeks 18 and 20.
+        <br><span class="out">2–4 diagnostics · 0–1 full engagement</span>
+      </div>
+    </div>
+
+    <div class="qrow">
+      <div class="qlab">Q2 Reset<em>Week 24</em></div>
+      <div class="qbody">
+        Half-year full reset. Full re-tiering of all 480 accounts (Q1 + Q2). Deep re-assessment. Half-year annual review. Set Q3 strategy. Prepare Q3 cohort list.
+      </div>
+    </div>
+
+    <div class="qrow">
+      <div class="qlab">Q3<em>The Compound</em></div>
+      <div class="qbody">
+        Jun 29 – Sep 17 · 12 weeks · Cohorts Y–JJ · 240 prospects.<br>
+        Re-engage Q2 Tier 1. Referral loop begins to fire from Q1/Q2 clients. Re-engage half of Q2 Tier 2.
+        <br><span class="out">3–5 diagnostics · 1–2 full engagements</span>
+      </div>
+    </div>
+
+    <div class="qrow">
+      <div class="qlab">Q3 Reset<em>Week 36</em></div>
+      <div class="qbody">
+        Full re-tiering of all 720 accounts (Q1–Q3). Set Q4 strategy. Prepare Q4 cohort list.
+      </div>
+    </div>
+
+    <div class="qrow">
+      <div class="qlab">Q4<em>The Close</em></div>
+      <div class="qbody">
+        Sep 21 – Nov 26 · 10 weeks · Cohorts KK–TT · 200–240 prospects.<br>
+        10 weeks instead of 12. Two double-cohort weeks to hit 240. Re-engage Q3 Tier 1. Referral loop from Q2/Q3 clients.
+        <br><span class="out">3–4 diagnostics · 1–2 full engagements</span><br>
+        <span style="font-size:.86rem;color:var(--muted)">Delivery of signed engagements continues into Q1 of next year.</span>
+      </div>
+    </div>
+
+    <div class="qrow">
+      <div class="qlab">Q4 Reset<em>Week 46</em></div>
+      <div class="qbody">
+        Half-year full reset. Full re-tiering of all 920+ accounts. Annual review. Year-end strategy. Set Q1 strategy for the new year.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REFERENCE GRID ================= -->
+  <div class="refs">
+
+    <!-- TWO TRACKS -->
+    <section class="card brown">
+      <h2>The two tracks — running in parallel</h2>
+      <p class="sub">Choose by prospect, not by cohort</p>
+      <p>Every cohort is mixed: mid-cap companies + PE/VC firms. The 4-email sequence structure is identical for both. The follow-ups are <strong>not</strong> identical.</p>
+      <p><strong>Operating-Company Track</strong></p>
+      <ul>
+        <li>Protocol 01 — First Follow-Up (&ldquo;The Question&rdquo;)</li>
+        <li>Protocol 02 — Second Follow-Up (&ldquo;The Consequence&rdquo;)</li>
+      </ul>
+      <p style="margin-top:14px"><strong>PE/VC Track</strong></p>
+      <ul>
+        <li>Protocol 01-PE — First Follow-Up (names a specific portfolio company)</li>
+        <li>Protocol 02-PE — Second Follow-Up (fund-level consequence, never personal)</li>
+      </ul>
+      <p style="margin-top:14px;color:var(--muted);font-size:.93rem">A company gets the company track. A fund gets the PE/VC track. The protocols follow the track, not the other way around.</p>
+    </section>
+
+    <!-- WEEKLY RHYTHM -->
+    <section class="card blue">
+      <h2>The weekly rhythm</h2>
+      <p class="sub">Repeats every week</p>
+      <table class="rhythm">
+        <thead>
+          <tr><th></th><th>Time</th><th>Work</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mon</td><td>2:00–2:30pm</td><td>Send follow-ups (drafted Friday) — <span class="slot">Decision slot</span></td></tr>
+          <tr><td>Mon</td><td>Afternoon</td><td>Research &amp; prepare new cohort</td></tr>
+          <tr><td>Tue</td><td>3:15–4:15pm</td><td>Email 1 to new cohort — <span class="slot">Reading slot</span></td></tr>
+          <tr><td>Wed</td><td>3:15–4:15pm</td><td>Email 2 to new cohort — <span class="slot">Reading slot</span></td></tr>
+          <tr><td>Thu</td><td>6:30–7:00am</td><td>Email 3 — <span class="slot">Reading slot</span> (only morning email day)</td></tr>
+          <tr><td>Thu</td><td>2:30–3:30pm</td><td>Email 4 — <span class="slot">Bridge slot</span></td></tr>
+          <tr><td>Fri</td><td>30–60 min</td><td>Weekly review + draft Monday follow-ups</td></tr>
+        </tbody>
+      </table>
+      <ol class="steps">
+        <li>Export Mail Suite data for the week&rsquo;s cohort</li>
+        <li>Update CRM: opens, clicks, briefing visits</li>
+        <li>Tier the cohort: Tier 1, 2, or 3</li>
+        <li>Draft Monday&rsquo;s follow-ups — Operating company → Protocol 01 or 02; PE/VC fund → Protocol 01-PE or 02-PE</li>
+        <li>Plan next week&rsquo;s cohort</li>
+      </ol>
+    </section>
+
+    <!-- MONTHLY CHECK-IN -->
+    <section class="card brown">
+      <h2>The monthly check-in</h2>
+      <p class="sub">Last Friday of each month · 20 minutes · four questions</p>
+      <ol class="qlist">
+        <li>What governance decisions did we make this month?</li>
+        <li>How are we tracking against our 3/6/9/12-month milestones?</li>
+        <li>What are the top 3 risks we&rsquo;re monitoring, and how are we mitigating them?</li>
+        <li>What OKRs did we complete, and what did we learn from our misses?</li>
+      </ol>
+      <div class="fin"><strong>Plus one financial check:</strong> What financial decisions did we make this month to improve unit economics?</div>
+    </section>
+
+    <!-- TIER CADENCE -->
+    <section class="card blue">
+      <h2>The tier re-engagement cadence</h2>
+      <p class="sub">How often each tier comes back around</p>
+      <div class="tier"><span class="badge">Tier 1</span><span class="when">Every quarter — all of them.</span></div>
+      <div class="tier"><span class="badge">Tier 2</span><span class="when">Every half-year — half of them.</span></div>
+      <div class="tier"><span class="badge">Tier 3</span><span class="when">Once, then drop after 6 months / 7 touches.</span></div>
+      <p style="margin-top:18px"><strong>Trigger event exception</strong> — re-engage any tier if a trigger event occurs:</p>
+      <ul>
+        <li>Leadership change (new CEO, CFO)</li>
+        <li>Funding event (new investment, exit)</li>
+        <li>Industry disruption (regulatory change, competitor move)</li>
+        <li>Public distress signal</li>
+      </ul>
+    </section>
+
+    <!-- NEGOTIATION WINDOW -->
+    <section class="card brown">
+      <h2>The negotiation window</h2>
+      <p class="sub">Fires when terms hit the table</p>
+      <p>The negotiation tool is not a stage. It is a capability layer. It fires at four moments:</p>
+      <dl class="stage">
+        <dt>Stage 2</dt><dd>Diagnostic fee negotiated → fire the tool.</dd>
+        <dt>Stage 3</dt><dd>MSA/SOW terms negotiated → fire the tool.</dd>
+        <dt>Stage 4</dt><dd>Full engagement fee negotiated → fire the tool.</dd>
+        <dt>Stage 5</dt><dd>Scope change or payment dispute → fire the tool.</dd>
+      </dl>
+      <p style="margin-top:16px">The tool is <strong>defence, not close</strong>. It protects the fee, the scope, the gates, and the payment. It does not sell the diagnostic. The diagnostic is sold by the release. The terms are defended by the tool.</p>
+    </section>
+
+    <!-- YEAR-END RESET -->
+    <section class="card blue">
+      <h2>The year-end reset</h2>
+      <p class="sub">Nov 29 – Jan 8 · six weeks · no outreach</p>
+      <ul class="yerlist">
+        <li><span class="wk">Nov 29 – Dec 12</span><span>Complete outstanding engagements. Close the books.</span></li>
+        <li><span class="wk">Dec 13 – Dec 26</span><span>Annual review. Revenue, pipeline, conversion, churn, referrals, associate capacity, biggest risk, one change.</span></li>
+        <li><span class="wk">Dec 27 – Jan 2</span><span>Re-tier all accounts for the new year. Prepare Q1 strategy. Rest.</span></li>
+        <li><span class="wk">Jan 3 – Jan 8</span><span>Final preparation. Q1 Cohort A built and ready.</span></li>
+      </ul>
+    </section>
+
+    <!-- ONE PAGE -->
+    <section class="card brown">
+      <h2>The annual rhythm — one page</h2>
+      <p class="sub">The whole year on a single card</p>
+      <dl class="onepage">
+        <div><dt>Daily</dt><dd>No standard daily ritual. Work is batched.</dd></div>
+        <div><dt>Weekly</dt><dd>Monday follow-ups. Tue–Thu sequence. Friday review.</dd></div>
+        <div><dt>Monthly</dt><dd>Last Friday — pipeline, conversion, cash, risks, OKRs.</dd></div>
+        <div><dt>Quarterly</dt><dd>Full re-tiering. Reset. Next quarter strategy.</dd></div>
+        <div><dt>Half-Year</dt><dd>Deep re-assessment. Full reset.</dd></div>
+        <div><dt>Annually</dt><dd>Year-end review. Q1 strategy. Rest.</dd></div>
+      </dl>
+      <p style="margin-top:18px;font-size:.9rem;color:var(--muted)">Total: ~920–960 prospects per year. 46 productive weeks + 6 reset weeks.</p>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <div>
+      <strong>Ian Odero</strong>
+      Strategic Value Consultant · +254 751 622388
+    </div>
+    <div style="text-align:right">
+      SVA Operating Calendar · Version 1.2<br>
+      Warm, low-glare palette — tuned for extended reading.
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
